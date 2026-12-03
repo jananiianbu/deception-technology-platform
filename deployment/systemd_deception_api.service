@@ -1,0 +1,15 @@
+[Unit]
+Description=Deception Technology FastAPI Platform
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/deception-platform/backend
+EnvironmentFile=/opt/deception-platform/.env
+ExecStart=/opt/deception-platform/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

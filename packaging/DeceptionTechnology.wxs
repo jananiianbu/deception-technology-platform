@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product
+    Id="*"
+    Name="Deception Technology Platform"
+    Language="1033"
+    Version="1.0.0.0"
+    Manufacturer="Deception Technology"
+    UpgradeCode="9F3E7A21-4B8D-4C1E-9A55-7D2F8E11B001">
+
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64"
+      Description="All-in-One 12-Module Cloud Deception Technology Platform" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Deception Technology Platform is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="Deception Technology">
+          <Component Id="MainExeComponent" Guid="A1B2C3D4-1111-4222-8333-444455556666" Win64="yes">
+            <File Id="DeceptionPlatformExe" Source="..\dist\DeceptionPlatform.exe" KeyPath="yes" />
+            <File Id="ReadmeMd" Source="..\README.md" />
+            <File Id="EnvExample" Source="..\.env.example" />
+            <File Id="OpenDashBat" Source="Open-Deception-Dashboard.bat" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="Deception Technology">
+          <Component Id="StartMenuShortcuts" Guid="B2C3D4E5-2222-4333-9444-555566667777" Win64="yes">
+            <Shortcut
+              Id="StartMenuLaunch"
+              Name="Deception Technology Platform"
+              Description="Start all 12 deception modules and open Web UI"
+              Target="[INSTALLFOLDER]DeceptionPlatform.exe"
+              WorkingDirectory="INSTALLFOLDER" />
+            <Shortcut
+              Id="StartMenuHeadless"
+              Name="Deception Server (Headless Mode)"
+              Description="Start Deception server without launching browser"
+              Target="[INSTALLFOLDER]DeceptionPlatform.exe"
+              Arguments="--no-browser"
+              WorkingDirectory="INSTALLFOLDER" />
+            <Shortcut
+              Id="StartMenuWebUI"
+              Name="Open Web Dashboard"
+              Description="Open Deception Web Console in Browser"
+              Target="[INSTALLFOLDER]Open-Deception-Dashboard.bat"
+              WorkingDirectory="INSTALLFOLDER" />
+            <RemoveFolder Id="CleanUpShortCut" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\DeceptionTechnology" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="DesktopFolder" Name="Desktop">
+        <Component Id="DesktopShortcutComponent" Guid="C3D4E5F6-3333-4444-A555-666677778888" Win64="yes">
+          <Shortcut
+            Id="DesktopLaunch"
+            Name="Deception Technology"
+            Description="Launch Deception Technology Platform and open Web UI"
+            Target="[INSTALLFOLDER]DeceptionPlatform.exe"
+            WorkingDirectory="INSTALLFOLDER" />
+          <RegistryValue Root="HKCU" Key="Software\DeceptionTechnology" Name="desktop_installed" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+
+    <Feature Id="ProductFeature" Title="Deception Technology Platform" Level="1">
+      <ComponentRef Id="MainExeComponent" />
+      <ComponentRef Id="StartMenuShortcuts" />
+      <ComponentRef Id="DesktopShortcutComponent" />
+    </Feature>
+  </Product>
+</Wix>

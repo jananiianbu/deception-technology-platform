@@ -1,0 +1,14 @@
+.git
+.venv
+node_modules
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+dist/DeceptionPlatform.exe
+dist/DeceptionTechnology-Setup.*
+packaging/build
+*.db
+honeyfiles_vault
+ml_artifacts/*.joblib
+.env

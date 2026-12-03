@@ -1,0 +1,4 @@
+#separator \x09
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state
+1733130001.102	CHhAvVGS1dhF1	185.220.101.45	55120	10.20.2.15	22	tcp	ssh	0.15	1240	880	S0
+1733130005.412	C2kL99GS1dhF2	91.132.147.22	40118	10.20.3.50	5432	tcp	postgresql	0.02	320	0	REJ

@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: deception-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: deception_db
+      POSTGRES_USER: deception_user
+      POSTGRES_PASSWORD: DeceptionStrongPass2026!
+    volumes:
+      - deception_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U deception_user -d deception_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  deception-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deception-platform
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://deception_user:DeceptionStrongPass2026!@postgres:5432/deception_db
+      ENVIRONMENT: production
+      ENABLE_LIVE_LISTENERS: "true"
+      SSH_HONEYPOT_HOST: 0.0.0.0
+      SSH_HONEYPOT_PORT: 2222
+      HTTP_HONEYPOT_HOST: 0.0.0.0
+      HTTP_HONEYPOT_PORT: 8888
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SQS_QUEUE_URL: ${AWS_SQS_QUEUE_URL:-}
+      AWS_S3_DECOY_BUCKET: ${AWS_S3_DECOY_BUCKET:-}
+    ports:
+      - "8000:8000"   # Centralized Web UI + API + WebSockets
+      - "2222:2222"   # Live SSH Honeypot Listener
+      - "8888:8888"   # Live HTTP Honeypot Listener
+    volumes:
+      - deception_honeyfiles:/app/honeyfiles_vault
+      - deception_ml:/app/ml_artifacts
+
+  product-website:
+    image: nginx:alpine
+    container_name: deception-product-site
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./website:/usr/share/nginx/html:ro
+      - ./docs:/usr/share/nginx/html/docs:ro
+
+volumes:
+  deception_pg_data:
+  deception_honeyfiles:
+  deception_ml:

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deception Technology — Intelligent Cloud-Based Cyber Threat Detection Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050a14;
+      --panel: #0c1424;
+      --elevated: #121e35;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --teal: #14b8a6;
+      --cyan: #06b6d4;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    code, pre, .mono { font-family: "JetBrains Mono", monospace; }
+    a { color: #5eead4; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(5, 10, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: #fff; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      display: grid; place-items: center; font-weight: 800; color: #04101a;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; font-weight: 500; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 9px; font-weight: 600; font-size: 14px;
+      border: 1px solid var(--border); background: var(--elevated); color: #fff; cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488, #0891b2);
+      border-color: transparent;
+      box-shadow: 0 8px 25px rgba(20, 184, 166, 0.25);
+    }
+    .hero { padding: 72px 0 54px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(20, 184, 166, 0.14); border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #5eead4; font-size: 12px; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px); line-height: 1.12; margin: 0 0 18px;
+      letter-spacing: -0.03em;
+    }
+    .hero p { max-width: 760px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+    .grid { display: grid; gap: 18px; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .mod-num {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      color: #5eead4; background: rgba(20, 184, 166, 0.14);
+      padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: #fff; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    pre {
+      background: #030712; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-size: 13px; color: #cbd5e1;
+    }
+    .shot-frame {
+      background: #080f1d; border: 1px solid rgba(20, 184, 166, 0.3);
+      border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .shot-frame img { width: 100%; display: block; }
+    .shot-cap { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+    .step-badge {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #04101a;
+      display: inline-grid; place-items: center; font-weight: 800; font-size: 13px; margin-right: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: #5eead4; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    footer { padding: 36px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="brand-badge">DT</div>
+      <span>DECEPTION TECHNOLOGY</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#modules">12 Modules</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install (MSI / EXE / Docker)</a>
+      <a href="#aws">AWS EC2 Hosting</a>
+    </nav>
+    <a class="btn btn-primary" href="#install">Get Software</a>
+  </div>
+</header>
+
+<section class="hero container" style="border-top:none;">
+  <span class="pill">ALL-IN-ONE 12-MODULE CYBER DECEPTION SOFTWARE • WINDOWS MSI / EXE • DOCKER • AWS EC2</span>
+  <h1>Detect Intruders Early with Intelligent Cloud Deception</h1>
+  <p>
+    A unified cybersecurity platform that deploys Cloud Honeypots, Honeynets, Honeytokens, Honeyfiles,
+    Decoy Databases, Decoy Web Portals, Zeek/Suricata IDS parsing, and a Scikit-learn AI/ML Threat Engine
+    inside one installable package — viewed live in your web browser.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#install">Install MSI / EXE / Docker</a>
+    <a class="btn" href="#screenshots">View Live Screenshots</a>
+    <a class="btn" href="#how-it-works">How It Works</a>
+  </div>
+</section>
+
+<section id="screenshots" class="container">
+  <h2>Live Product Screenshots</h2>
+  <p class="sub">Real-time centralized web interface served directly by the unified Deception Technology application on port 8000.</p>
+  <div class="grid grid-3">
+    <div class="shot-frame">
+      <img src="docs/screenshots/01-dashboard.png" alt="Centralized Security Dashboard" onerror="this.style.display='none'" />
+      <div class="shot-cap"><strong>M11 Centralized Security Dashboard</strong> — Live attack timeline, severity distribution, module statistics, and event stream.</div>
+    </div>
+    <div class="shot-frame">
+      <img src="docs/screenshots/02-honeynet.png" alt="Organizational Honeynet Topology" onerror="this.style.display='none'" />
+      <div class="shot-cap"><strong>M02 Honeynet Management</strong> — Interconnected organizational decoy topology graph and lateral movement detection.</div>
+    </div>
+    <div class="shot-frame">
+      <img src="docs/screenshots/03-ml-engine.png" alt="AI/ML Threat Engine" onerror="this.style.display='none'" />
+      <div class="shot-cap"><strong>M09 AI/ML Threat Engine</strong> — Scikit-learn RandomForest &amp; IsolationForest classifier with MITRE ATT&amp;CK mapping.</div>
+    </div>
+  </div>
+</section>
+
+<section id="modules" class="container">
+  <h2>12 Integrated Core Modules (All Inside One Software)</h2>
+  <p class="sub">Installing a single package activates all 12 deception, detection, ML analysis, and reporting capabilities simultaneously.</p>
+  <div class="grid grid-3">
+    <div class="card"><span class="mod-num">MODULE 01</span><h3>Cloud Honeypot Management</h3><ul><li>Live async SSH (:2222) &amp; HTTP (:8888) decoy listeners</li><li>Cowrie JSON &amp; Heralding CSV/JSON log ingestion</li><li>Unauthorized login &amp; command capture</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 02</span><h3>Honeynet Management</h3><ul><li>Interactive simulated organizational network topology</li><li>Multiple interconnected decoy nodes</li><li>Suspicious lateral movement detection</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 03</span><h3>Honeytoken Management</h3><ul><li>Synthetic AWS AKIA keys, API tokens, JWTs &amp; DB creds</li><li>Live Canary URL trap (/api/canary/{token})</li><li>Instant alerts on unauthorized token usage</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 04</span><h3>Honeyfile Monitoring</h3><ul><li>Real artificial confidential files on disk</li><li>SHA-256 integrity &amp; watchdog FS monitoring</li><li>Tracked HTTP download trap</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 05</span><h3>Decoy Database System</h3><ul><li>Synthetic customer &amp; employee decoy tables</li><li>Interactive SQL query trap console</li><li>Detects UNION SELECT, DROP, &amp; schema recon</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 06</span><h3>Decoy Web Application</h3><ul><li>Simulated Admin &amp; Employee SSO login portals</li><li>Decoy internal API endpoints (/api/decoy/v1/...)</li><li>Credential stuffing &amp; SQLi probe capture</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 07</span><h3>Cloud Decoy Infrastructure</h3><ul><li>AWS EC2, S3, Lambda, SQS &amp; CloudWatch integration</li><li>Boto3 live cloud mode + local simulation fallback</li><li>Cloud resource access auditing</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 08</span><h3>Network Monitoring &amp; IDS</h3><ul><li>Suricata eve.json &amp; Zeek conn.log parser</li><li>Multi-port TCP reconnaissance scan detector</li><li>Network flow &amp; signature correlation</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 09</span><h3>Intelligent Threat Analysis</h3><ul><li>Pandas + Scikit-learn RandomForest &amp; IsolationForest</li><li>MITRE ATT&amp;CK tactic &amp; kill-chain mapping</li><li>Dynamic 0–100 risk scoring &amp; model retraining</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 10</span><h3>Real-Time Alert Management</h3><ul><li>WebSocket live push notifications (/ws/alerts)</li><li>Severity-based filtering (Low to Critical)</li><li>Incident status workflow &amp; analyst notes</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 11</span><h3>Centralized Security Dashboard</h3><ul><li>Recharts real-time attack timeline &amp; pie charts</li><li>Active decoy resource health overview</li><li>Live security event history feed</li></ul></div>
+    <div class="card"><span class="mod-num">MODULE 12</span><h3>Security Reports &amp; Analytics</h3><ul><li>Daily, weekly &amp; monthly analytics aggregation</li><li>Attack pattern &amp; top attacker IP breakdown</li><li>One-click PDF (ReportLab) &amp; CSV export</li></ul></div>
+  </div>
+</section>
+
+<section id="how-it-works" class="container">
+  <h2>How the Software Works End-to-End</h2>
+  <p class="sub">From attacker interaction to AI/ML scoring and real-time browser alerting inside one unified runtime.</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3><span class="step-badge">1</span>Deception Traps Listen Continuously</h3>
+      <p style="color:var(--muted);font-size:14px;">
+        On startup, <code>DeceptionPlatform.exe</code> (or the Docker container) binds live SSH (:2222) and HTTP (:8888) decoy listeners,
+        arms synthetic honeytokens, stages artificial confidential honeyfiles in <code>honeyfiles_vault/</code> watched via OS filesystem hooks,
+        and mounts decoy Admin/Employee web portals and API endpoints.
+      </p>
+    </div>
+    <div class="card">
+      <h3><span class="step-badge">2</span>Every Intrusion Feeds the AI/ML Pipeline</h3>
+      <p style="color:var(--muted);font-size:14px;">
+        Any login attempt, SQL injection probe, canary URL hit, file read, or Suricata/Zeek IDS event is converted into an 8-feature vector
+        and scored by the Scikit-learn <code>RandomForestClassifier</code> + <code>IsolationForest</code> engine to compute risk score (0–100),
+        severity, and MITRE ATT&amp;CK technique.
+      </p>
+    </div>
+    <div class="card">
+      <h3><span class="step-badge">3</span>Real-Time WebSocket &amp; AWS Cloud Dispatch</h3>
+      <p style="color:var(--muted);font-size:14px;">
+        Detected incidents persist to PostgreSQL (or local SQLite), push immediately to open browser tabs over <code>/ws/alerts</code>,
+        and forward alert payloads to AWS SQS and CloudWatch metrics via <code>boto3</code>.
+      </p>
+    </div>
+    <div class="card">
+      <h3><span class="step-badge">4</span>Unified Browser Console &amp; PDF/CSV Reports</h3>
+      <p style="color:var(--muted);font-size:14px;">
+        The same server hosts the React + Recharts frontend at <code>http://127.0.0.1:8000</code>, letting administrators inspect live graphs,
+        manage incidents, test decoys, and download PDF/CSV compliance reports.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="container">
+  <h2>Installation Guide (MSI, EXE, and Docker)</h2>
+  <p class="sub">Choose the deployment format that fits your Windows Server, desktop workstation, or Linux cloud host.</p>
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>Option A: Windows MSI / EXE Installer</h3>
+      <p style="color:var(--muted);font-size:13px;">Best for Windows Server or Desktop installation.</p>
+      <pre>1. Run dist\DeceptionTechnology-Setup.msi
+   (or dist\DeceptionTechnology-Setup.exe)
+2. Click Desktop shortcut "Deception Technology"
+3. Browser opens http://127.0.0.1:8000
+
+# Headless Windows Server mode:
+DeceptionPlatform.exe --no-browser --host 0.0.0.0 --port 8000</pre>
+    </div>
+    <div class="card">
+      <h3>Option B: Portable Single EXE</h3>
+      <p style="color:var(--muted);font-size:13px;">Zero installation required — copy and double-click.</p>
+      <pre># Run directly anywhere on Windows:
+.\dist\DeceptionPlatform.exe
+
+# Custom port:
+.\dist\DeceptionPlatform.exe --port 9000</pre>
+    </div>
+    <div class="card">
+      <h3>Option C: Docker &amp; Docker Compose</h3>
+      <p style="color:var(--muted);font-size:13px;">Runs PostgreSQL 16 + Platform + Website together.</p>
+      <pre>docker compose up -d --build
+
+# Web UI:      http://localhost:8000
+# Website:     http://localhost:8080
+# SSH Decoy:   localhost:2222
+# HTTP Decoy:  localhost:8888</pre>
+    </div>
+  </div>
+</section>
+
+<section id="aws" class="container">
+  <h2>AWS EC2 Hosting Guide</h2>
+  <p class="sub">Deploy on Amazon EC2 using either Docker Compose or the Docker-free bare-metal CloudFormation + systemd architecture.</p>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Port</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Centralized Web UI &amp; API</td><td class="mono">80 / 8000</td><td>React SOC Dashboard, FastAPI REST &amp; WebSocket alerts</td></tr>
+      <tr><td>SSH Decoy Honeypot</td><td class="mono">2222</td><td>Live interactive SSH banner/credential trap</td></tr>
+      <tr><td>HTTP Decoy Honeypot</td><td class="mono">8888</td><td>Live HTTP decoy trap server</td></tr>
+      <tr><td>AWS Cloud Services</td><td class="mono">IAM / Boto3</td><td>EC2, RDS PostgreSQL, S3 decoy bucket, SQS, Lambda, CloudWatch</td></tr>
+    </tbody>
+  </table>
+  <pre style="margin-top:18px;"># On Ubuntu / Amazon Linux EC2 (Docker method):
+git clone &lt;your-github-repo-url&gt; deception-technology
+cd deception-technology
+docker compose up -d --build
+
+# Or Docker-Free AWS EC2 setup:
+sudo bash deployment/setup_ec2.sh</pre>
+</section>
+
+<footer>
+  <div class="container">
+    Deception Technology Platform — An Intelligent Cloud-Based Cyber Threat Detection and Analysis System
+  </div>
+</footer>
+
+</body>
+</html>

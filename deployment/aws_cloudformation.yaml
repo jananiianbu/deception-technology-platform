@@ -1,0 +1,124 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Deception Technology Platform - Fully Cloud-Based Docker-Free AWS Architecture
+  (EC2 + RDS PostgreSQL + S3 Decoy Bucket + SQS Alert Queue + Lambda + CloudWatch)
+
+Parameters:
+  DBPassword:
+    Type: String
+    NoEcho: true
+    MinLength: 12
+    Description: Master password for PostgreSQL RDS instance
+  InstanceType:
+    Type: String
+    Default: t3.medium
+
+Resources:
+  DecoyS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "deception-decoy-vault-${AWS::AccountId}-${AWS::Region}"
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  DeceptionAlertQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: deception-security-alerts-queue
+      VisibilityTimeout: 60
+      MessageRetentionPeriod: 604800
+
+  DeceptionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /deception-platform/security-events
+      RetentionInDays: 30
+
+  DeceptionEC2Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: DeceptionPlatformLeastPrivilege
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - sqs:SendMessage
+                  - sqs:ReceiveMessage
+                Resource: !GetAtt DeceptionAlertQueue.Arn
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                  - s3:ListBucket
+                Resource:
+                  - !GetAtt DecoyS3Bucket.Arn
+                  - !Sub "${DecoyS3Bucket.Arn}/*"
+              - Effect: Allow
+                Action:
+                  - cloudwatch:PutMetricData
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: "*"
+
+  DeceptionInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref DeceptionEC2Role
+
+  DeceptionSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow HTTP/HTTPS dashboard and decoy honeypot ports
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 2222
+          ToPort: 2222
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 8888
+          ToPort: 8888
+          CidrIp: 0.0.0.0/0
+
+  DeceptionPostgreSQL:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: deception-platform-pg
+      DBName: deception_db
+      Engine: postgres
+      EngineVersion: "16"
+      DBInstanceClass: db.t4g.micro
+      AllocatedStorage: 20
+      MasterUsername: deception_admin
+      MasterUserPassword: !Ref DBPassword
+      PubliclyAccessible: false
+
+Outputs:
+  S3DecoyBucketName:
+    Value: !Ref DecoyS3Bucket
+  SQSAlertQueueUrl:
+    Value: !Ref DeceptionAlertQueue
+  PostgreSQLEndpoint:
+    Value: !GetAtt DeceptionPostgreSQL.Endpoint.Address

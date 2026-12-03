@@ -1,0 +1,13 @@
+# Cowrie SSH/Telnet Honeypot Configuration Template
+[honeypot]
+hostname = aws-ec2-prod-bastion
+sensor_name = cowrie-east-01
+log_path = /var/log/cowrie
+
+[ssh]
+enabled = true
+listen_endpoints = tcp:2222:interface=0.0.0.0
+
+[output_jsonlog]
+enabled = true
+logfile = /var/log/cowrie/cowrie.json
