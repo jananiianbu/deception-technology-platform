@@ -138,10 +138,10 @@
     inside one installable package — viewed live in your web browser.
   </p>
   <div class="cta-row">
-    <a class="btn btn-primary" href="https://github.com/jananiianbu/deception-technology-platform/releases/latest" target="_blank" rel="noreferrer">Download MSI / EXE</a>
+    <a class="btn btn-primary dl-msi" href="downloads/DeceptionTechnology-Setup.msi" download>Download Windows .MSI (117 MB)</a>
+    <a class="btn btn-primary dl-setup-exe" href="downloads/DeceptionTechnology-Setup.exe" download>Download Setup .EXE (117 MB)</a>
+    <a class="btn dl-portable-exe" href="downloads/DeceptionPlatform.exe" download>Portable .EXE</a>
     <a class="btn" href="https://github.com/jananiianbu/deception-technology-platform" target="_blank" rel="noreferrer">View on GitHub</a>
-    <a class="btn" href="#install">Install Guide</a>
-    <a class="btn" href="#screenshots">Screenshots</a>
   </div>
 </section>
 
@@ -285,6 +285,19 @@ sudo bash deployment/setup_ec2.sh</pre>
     Deception Technology Platform — An Intelligent Cloud-Based Cyber Threat Detection and Analysis System
   </div>
 </footer>
+
+<script>
+  // Route installer downloads to local/EC2 /downloads/ when hosted on EC2/localhost,
+  // or directly to GitHub Release v1.0.0 assets when viewed on GitHub Pages.
+  (function () {
+    if (window.location.hostname.endsWith("github.io")) {
+      var ghBase = "https://github.com/jananiianbu/deception-technology-platform/releases/download/v1.0.0/";
+      document.querySelectorAll("a.dl-msi").forEach(function (a) { a.href = ghBase + "DeceptionTechnology-Setup.msi"; });
+      document.querySelectorAll("a.dl-setup-exe").forEach(function (a) { a.href = ghBase + "DeceptionTechnology-Setup.exe"; });
+      document.querySelectorAll("a.dl-portable-exe").forEach(function (a) { a.href = ghBase + "DeceptionPlatform.exe"; });
+    }
+  })();
+</script>
 
 </body>
 </html>

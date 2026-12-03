@@ -19,5 +19,6 @@ backend/ml_artifacts/*.joblib
 # Packaging Build Temporaries (keep installers/releases via GitHub Releases or explicit track)
 packaging/build/
 dist/
+website/downloads/
 *.wixpdb
 ~*
