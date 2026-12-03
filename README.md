@@ -3,6 +3,11 @@
 ![Deception Technology Dashboard](docs/screenshots/01-dashboard.png)
 
 > **All-in-One Cyber Deception Software** — Integrates **12 core deception, IDS, AI/ML, and reporting modules** inside one unified application (available as **Windows `.msi` / `.exe`**, **Docker / Docker Compose**, and **AWS EC2 Cloud Deployment**), with a real-time web interface served directly in your browser.
+>
+> - **Product Website (GitHub Pages):** https://jananiianbu.github.io/deception-technology-platform/
+> - **Live AWS EC2 Product Site:** http://52.66.237.157/
+> - **Live AWS EC2 12-Module Platform:** http://52.66.237.157:8000/
+> - **Download Windows Installers (`.msi` / `.exe`):** [Latest Releases](https://github.com/jananiianbu/deception-technology-platform/releases/latest)
 
 ---
 
